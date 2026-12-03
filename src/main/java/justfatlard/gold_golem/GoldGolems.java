@@ -1,5 +1,7 @@
 package justfatlard.gold_golem;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Predicate;
 import justfatlard.pandorical.api.EntityRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
@@ -10,6 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -102,6 +105,32 @@ public final class GoldGolems {
 			if (entity instanceof GoldGolem golem) GoldGolem.unloaded(level, golem);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> GoldGolem.forgetAll());
+	}
+
+	/**
+	 * The T as blocks to set, in the order to set them: the four gold blocks, air in the corners the
+	 * pattern needs clear, and the pumpkin last, facing {@code facing}, so setting it builds the
+	 * golem. Positions run from (0, 0, 0), the low corner at the feet's level; the arms lie across
+	 * {@code facing}.
+	 */
+	public static Map<BlockPos, BlockState> plan(final Direction facing) {
+		Direction across = facing.getClockWise();
+		BlockPos feet = across.getAxisDirection() == Direction.AxisDirection.POSITIVE
+			? BlockPos.ZERO.relative(across) : BlockPos.ZERO.relative(across.getOpposite());
+		BlockState gold = Blocks.GOLD_BLOCK.defaultBlockState();
+		BlockState air = Blocks.AIR.defaultBlockState();
+
+		Map<BlockPos, BlockState> plan = new LinkedHashMap<>();
+		plan.put(feet.relative(across), air);
+		plan.put(feet.relative(across.getOpposite()), air);
+		plan.put(feet.above(2).relative(across), air);
+		plan.put(feet.above(2).relative(across.getOpposite()), air);
+		plan.put(feet, gold);
+		plan.put(feet.above(), gold);
+		plan.put(feet.above().relative(across), gold);
+		plan.put(feet.above().relative(across.getOpposite()), gold);
+		plan.put(feet.above(2), Blocks.CARVED_PUMPKIN.defaultBlockState().setValue(CarvedPumpkinBlock.FACING, facing));
+		return plan;
 	}
 
 	/** Whether a pumpkin set on {@code top} would finish a gold golem; what a dispenser asks before placing one. */

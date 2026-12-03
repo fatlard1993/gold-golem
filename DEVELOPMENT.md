@@ -17,6 +17,7 @@ Server-side. Drop the jar in the server's `mods/` alongside Pandorical 15.21 or 
 - `GoldGolem` extends `IronGolem` and adds no synced data, which is what lets a Pandorical client run the iron golem's class in its place and a vanilla client be sent a plain iron golem. Gilt lives on the server only, is saved as `Gilt`, and comes back one every `GILT_REGEN_TICKS`.
 - `TendWoundedGoal` walks it to the nearest hurt ally out of reach of its pulse; the pulse itself is in `aiStep`, so it mends whoever is near whether or not it walked to them.
 - `CarvedPumpkinBlockMixin` checks the gold T before the game checks its own golems, and tells dispensers a gold T is worth a pumpkin.
+- `integration/VillageBuilderIntegration` offers Village Builder a gold golem as a DEFENSE structure, by reflection so neither mod compiles against the other. Its plan is `GoldGolems.plan`: the T with its corners carved to air and the pumpkin last, so the pumpkin landing builds the golem through the same mixin a player's does. Village Builder sets blocks without neighbour updates, and a pumpkin still runs its placement check that way.
 - `PiglinAiMixin` widens the one check piglins make before targeting a player, `isWearingSafeArmor`, to include standing near a gold golem.
 
 ## The art
@@ -39,7 +40,7 @@ Every box is placed where the iron golem's crack textures are empty: `IronGolemR
 ./gradlew runClientGameTest -Ptest.level=full
 ```
 
-Runs the smoke test, `GoldGolemPictured`, which also checks the client draws the golem from its own body rather than the iron golem's, and `GoldGolemBehaviour`, which lays a floor in the sky and holds the golem to the readme: a gold T builds one and an iron T still builds an iron golem; it mends a hurt villager for one gilt, and mends nobody with none; nuggets and carrots feed it, an ingot repairs it, and its gilt comes back by itself; a player beside one is safe from piglins and one far away is not; and it is drawn by the iron golem's renderer, and sent to a vanilla client as an iron golem.
+Runs the smoke test, `GoldGolemPictured`, which also checks the client draws the golem from its own body rather than the iron golem's, and `GoldGolemBehaviour`, which lays a floor in the sky and holds the golem to the readme: a gold T builds one and an iron T still builds an iron golem, and Village Builder's plan, laid the way it lays one, builds one facing either way; it mends a hurt villager for one gilt, and mends nobody with none; nuggets and carrots feed it, an ingot repairs it, and its gilt comes back by itself; a player beside one is safe from piglins and one far away is not; and it is drawn by the iron golem's renderer, and sent to a vanilla client as an iron golem.
 
 On a machine with no display, `xvfb-run -a -s "-screen 0 1920x1080x24"` in front of it works: the game falls back from OpenGL to Vulkan on llvmpipe.
 

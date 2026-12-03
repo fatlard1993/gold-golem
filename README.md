@@ -60,6 +60,12 @@ It is not an iron golem as far as a village is concerned: a village with a gold 
 
 A **Gold Golem Spawn Egg** sits with the other spawn eggs.
 
+## In Village Builder Villages
+
+With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a gold golem is one of the things a village's builders put up when the village needs protection. It costs the village thirty-six gold ingots, the same four blocks of gold a player pays, and the builders raise the T and set the pumpkin on it, so the golem stands up where they built it and keeps to that patch.
+
+Village Builder counts a gold golem with the iron golems when it asks whether a village is protected, so a village that has built one will not want another until it grows, and one that loses its golem can build a new one.
+
 ## Pandorical
 
 Pandorical 15.21 or later is required on the server; the mod will not load without it.

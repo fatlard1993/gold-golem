@@ -14,6 +14,7 @@ public class Main implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	private static final String BLOCK_TIP = "block-tip";
+	private static final String VILLAGE_BUILDER = "village-builder";
 
 	@Override
 	public void onInitialize() {
@@ -25,6 +26,9 @@ public class Main implements ModInitializer {
 		// so it must not load without that mod.
 		if (FabricLoader.getInstance().isModLoaded(BLOCK_TIP)) {
 			justfatlard.gold_golem.integration.GoldGolemTips.register();
+		}
+		if (FabricLoader.getInstance().isModLoaded(VILLAGE_BUILDER)) {
+			justfatlard.gold_golem.integration.VillageBuilderIntegration.register();
 		}
 
 		LOGGER.info("[{}] Gold golems", MOD_ID);
