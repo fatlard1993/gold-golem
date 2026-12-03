@@ -31,7 +31,8 @@
 		"fabric-api": "${fabricApiVersion}"
 	},
 	"suggests": {
-		"block-tip": ">=1.2.0"
+		"block-tip": ">=1.2.0",
+		"village-builder": "*"
 	},
 	"breaks": {
 		"block-tip": "<1.2.0"

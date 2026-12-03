@@ -1,6 +1,7 @@
 package justfatlard.gold_golem.gametest;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import justfatlard.gold_golem.GoldGolem;
 import justfatlard.gold_golem.GoldGolems;
@@ -9,6 +10,7 @@ import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +25,9 @@ import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -76,6 +80,22 @@ public final class GoldGolemBehaviour implements FabricClientGameTest {
 				List<IronGolem> ironBuilt = level.getEntitiesOfClass(IronGolem.class, around(iron), each -> !(each instanceof GoldGolem));
 				check(ironBuilt.size() == 1, ironBuilt.size() + " iron golems from one T of iron");
 				ironBuilt.forEach(Entity::discard);
+
+				// Village Builder's builders lay the plan block by block, without neighbour updates,
+				// and the pumpkin landing last builds the golem, whichever way the plan faces.
+				for (Direction facing : new Direction[]{Direction.NORTH, Direction.EAST}) {
+					BlockPos origin = floor[0].offset(facing == Direction.NORTH ? 4 : 8, 1, 4);
+					for (Map.Entry<BlockPos, BlockState> each : GoldGolems.plan(facing).entrySet()) {
+						level.setBlock(origin.offset(each.getKey()), each.getValue(), Block.UPDATE_CLIENTS);
+					}
+					List<GoldGolem> villageBuilt = level.getEntitiesOfClass(GoldGolem.class, around(origin));
+					check(villageBuilt.size() == 1, villageBuilt.size() + " gold golems from a village's plan facing " + facing);
+					for (BlockPos each : GoldGolems.plan(facing).keySet()) {
+						check(level.getBlockState(origin.offset(each)).isAir(),
+							"a village's plan facing " + facing + " left " + level.getBlockState(origin.offset(each)) + " standing");
+					}
+					villageBuilt.forEach(Entity::discard);
+				}
 
 				// Hurt within reach, with its feet nailed down so it cannot wander out of it.
 				Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
