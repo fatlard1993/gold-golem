@@ -68,7 +68,7 @@ Village Builder counts a gold golem with the iron golems when it asks whether a 
 
 ## Pandorical
 
-Pandorical 15.21 or later is required on the server; the mod will not load without it.
+Pandorical is required on the server, at least the version this mod's `fabric.mod.json` names; the mod will not load without it.
 
 **With Pandorical client-side**, a player sees the gold golem's own body.
 
