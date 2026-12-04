@@ -3,6 +3,9 @@
 		"A golem built of gold that mends the hurt around it and keeps nearby piglins calm."
 	],
 	"versions": {
+		"1.1.5": [
+			"With Village Builder, a village that needs protection can have its builders put up a gold golem, for thirty-six gold ingots."
+		],
 		"1.1.4": [
 			"Describes itself in one short line of what it adds."
 		],
