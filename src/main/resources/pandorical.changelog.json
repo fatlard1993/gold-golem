@@ -3,6 +3,9 @@
 		"A golem built of gold that mends the hurt around it and keeps nearby piglins calm."
 	],
 	"versions": {
+		"1.1.6": [
+			"A mod menu icon: the gold golem front-on in the grass, big as the icon holds, hearts rising either side of it."
+		],
 		"1.1.5": [
 			"With Village Builder, a village that needs protection can have its builders put up a gold golem, for thirty-six gold ingots."
 		],
