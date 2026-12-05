@@ -56,6 +56,8 @@ public final class GoldGolemPictured implements FabricClientGameTest {
 			if (!model.equals(GoldGolems.MODEL.toString())) {
 				throw new AssertionError("the client draws the gold golem with " + model);
 			}
+			// Checked; the shots that follow are a pictures run's.
+			if (!Pictures.wanted()) return;
 
 			Pictures.look(server, centre.add(1.3, 1.6, -6.5), centre.add(1.3, 1.1, 0));
 			Pictures.settle(context, connection);
