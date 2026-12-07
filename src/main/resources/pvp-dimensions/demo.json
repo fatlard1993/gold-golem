@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Gilded Warden", "disguise": "minecraft:piglin" },
     "name": "Gold Golem",
     "icon": "gold-golem-justfatlard:gold_golem_spawn_egg",
     "about": [
