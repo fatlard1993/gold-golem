@@ -3,6 +3,9 @@
 		"A golem built of gold that mends the hurt around it and keeps nearby piglins calm."
 	],
 	"versions": {
+		"1.1.9": [
+			"The gold golem spawn egg sits between the copper and iron golems in the Spawn Eggs tab, not at the end of it."
+		],
 		"1.1.8": [
 			"The demo's guide is Gilded Warden as a piglin, where npcd is installed."
 		],
