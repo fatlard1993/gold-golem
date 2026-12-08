@@ -64,7 +64,7 @@ public final class GoldGolems {
 
 	public static final Item SPAWN_EGG = new SpawnEggItem(new Item.Properties()
 		.setId(ResourceKey.create(Registries.ITEM, EGG_ID))
-		.spawnEgg(GOLD_GOLEM));
+		.spawns(GOLD_GOLEM));
 
 	/** Its own body and skin, from {@code generate_textures.py}, moved by the iron golem's animation. */
 	public static final Identifier MODEL = Identifier.fromNamespaceAndPath(Main.MOD_ID, "gold_golem");
