@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.gold_golem.gametest.SmokeTest",
 			"justfatlard.gold_golem.gametest.GoldGolemBehaviour",
-			"justfatlard.gold_golem.gametest.GoldGolemPictured"
+			"justfatlard.gold_golem.gametest.GoldGolemPictured",
+			"justfatlard.gold_golem.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {

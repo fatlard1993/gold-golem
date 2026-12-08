@@ -26,6 +26,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -95,8 +96,9 @@ public final class GoldGolems {
 			.vanillaFallback());
 		PandoricalApi.content().registerItem(EGG_ID.toString(), new ItemRegistration());
 
+		// Among vanilla's golems, which the tab keeps alphabetical: between the copper and iron ones
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
-			.register(output -> output.accept(SPAWN_EGG));
+			.register(output -> output.insertAfter(Items.COPPER_GOLEM_SPAWN_EGG, SPAWN_EGG));
 
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof GoldGolem golem) GoldGolem.loaded(level, golem);
