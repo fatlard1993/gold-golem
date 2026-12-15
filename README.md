@@ -2,11 +2,9 @@
 
 A golem built of gold, the way an iron one is built of iron. It does not fight for you: it keeps you alive. Every few seconds it mends whoever is hurt around it, paid for out of gilt that slowly comes back by itself and quickly with gold you feed it, and piglins near one leave you alone as if you were wearing gold yourself.
 
-## What This Mod Does
+## Why
 
 The game has a golem that fights, a golem that throws snowballs and a golem that sorts chests. Nothing in it looks after anyone. This adds the one that does, out of the metal the game already ties to healing: golden apples, golden carrots, and the gold piglins will trade their tempers for.
-
-Server-side; Pandorical carries the client's half.
 
 ## Building One
 
@@ -50,8 +48,6 @@ A player within sixteen blocks of a gold golem counts, to a piglin, as a player 
 
 ## Its Own Animal, On The Iron Golem's Bones
 
-A gold golem is `gold-golem-justfatlard:gold_golem`, with its own goals, health, loot, name and body, and underneath it is the iron golem's own code.
-
 **It is a golem of its own, between the two the game already has.** From the iron golem it takes the nose, the heavy brow over red eyes, and the arms that hang past its hips. From the copper golem it takes a wide head set forward, a body no taller than its legs are long, and something of its block on its head: where the copper golem wears a lightning rod, the gold golem wears a little bell, because a note block over gold plays the bell. It rings that bell note when it mends. No vines and no grain: it is polished smooth, the way gold is. It stands a little under two blocks tall, about two thirds of an iron golem.
 
 It walks and swings its arms the way an iron golem does, because the iron golem's animation is what moves it. It does not crack as it is hurt: the iron golem's cracks are drawn for the iron golem's shape, and are kept off this one rather than landing on it in the wrong places. Its voice is the iron golem's, pitched up.
@@ -66,18 +62,20 @@ With [Village Builder](https://github.com/fatlard1993/village-builder) installed
 
 Village Builder counts a gold golem with the iron golems when it asks whether a village is protected, so a village that has built one will not want another until it grows, and one that loses its golem can build a new one.
 
-## Pandorical
+## For server owners
 
-Pandorical is required on the server, at least the version this mod's `fabric.mod.json` names; the mod will not load without it.
+### Pandorical
 
-**With Pandorical client-side**, a player sees the gold golem's own body.
+Pandorical is required on the server, at least the version this mod's `fabric.mod.json` names; the mod will not load without it. It is needed on every Java player's client too: the golem and its spawn egg are new to the game's registries, so a Java client without Pandorical is refused when it joins.
 
-**Without it**, a player sees an iron golem two thirds the size of the real ones, because the golem's size is the game's own scale attribute and every client reads that. It still mends them, still keeps piglins off them, and is still named Gold Golem wherever the game names it.
+A Bedrock player let in through [Pandorical Geyser](https://github.com/fatlard1993/pandorical-geyser) sees an iron golem two thirds the size of the real ones, because the golem's size is the game's own scale attribute and every client reads that. It still mends them, still keeps piglins off them, and is still named Gold Golem wherever the game names it.
 
-## Development
+### Development
+
+A gold golem is `gold-golem-justfatlard:gold_golem`, with its own goals, health, loot, name and body, and underneath it is the iron golem's own code.
 
 Installing, the art and the tests are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
