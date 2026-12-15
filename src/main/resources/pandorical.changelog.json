@@ -5,7 +5,7 @@
 	"group": "Creatures",
 	"versions": {
 		"1.1.10": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.1.9": [
 			"The gold golem spawn egg sits between the copper and iron golems in the Spawn Eggs tab, not at the end of it."
@@ -13,17 +13,11 @@
 		"1.1.8": [
 			"The demo's guide is Gilded Warden as a piglin, where npcd is installed."
 		],
-		"1.1.7": [
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-		],
 		"1.1.6": [
 			"A mod menu icon: the gold golem front-on in the grass, big as the icon holds, hearts rising either side of it."
 		],
 		"1.1.5": [
 			"With Village Builder, a village that needs protection can have its builders put up a gold golem, for thirty-six gold ingots."
-		],
-		"1.1.4": [
-			"Describes itself in one short line of what it adds."
 		],
 		"1.1.3": [
 			"A demo to play in PvP Dimensions' onboarding."
