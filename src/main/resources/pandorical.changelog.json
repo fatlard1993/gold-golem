@@ -4,9 +4,6 @@
 	],
 	"group": "Creatures",
 	"versions": {
-		"1.1.10": [
-			"Runs on Minecraft 26.4."
-		],
 		"1.1.9": [
 			"The gold golem spawn egg sits between the copper and iron golems in the Spawn Eggs tab, not at the end of it."
 		],
