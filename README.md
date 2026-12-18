@@ -18,53 +18,17 @@ That is four blocks of gold, thirty-six ingots. It is meant to be something you 
 
 ## What it does
 
-| | |
-|---|---|
-| **Mends** | Every five seconds, everyone hurt within six blocks gets Regeneration II for six seconds |
-| **Who counts** | Players, villagers and wandering traders, golems of every kind, and any animal someone has tamed. Never a monster, and never whatever it is fighting |
-| **Walks to the hurt** | Anyone hurt within sixteen blocks, while it has gilt to spend |
-| **Keeps piglins calm** | Within sixteen blocks of one, piglins treat you as wearing gold |
-| **Fights** | Only what hits it, and never a player |
-| **Stays** | Within twelve blocks of where it was built |
+- **It mends.** Every five seconds, everyone hurt within six blocks gets Regeneration II for six seconds: players, villagers and wandering traders, golems of every kind, and any animal someone has tamed. Never a monster.
+- **Gilt pays for it**, one gilt per pulse. Gilt comes back by itself, one every two minutes; feed it gold nuggets or golden carrots to top it up faster. Right-click one with an empty hand to see how much it has left.
+- **Piglins leave you alone** within sixteen blocks of one, as if you were wearing gold.
+- **Its own body is repaired with gold ingots.** Put a lead on it to move it; it keeps to wherever you take the lead off.
 
-**Gilt** is what a pulse costs: one gilt per pulse, however many it mends at once. A new golem has 6, and **gilt comes back by itself**, one every two minutes, all the way to full. Feed it to top it up faster:
+## Learn more
 
-| Item | Gives |
-|---|---|
-| Gold nugget | 1 gilt |
-| Golden carrot | 8 gilt |
-
-It holds at most 24. A pulse only goes out when someone in reach is actually hurt, so a golem in a quiet corner fills back up on its own. A long fight drains it faster than it refills (a pulse every five seconds against one gilt back every two minutes, so a full golem runs dry in about two minutes), and that is when the gold in your pocket matters. Right-click one with an empty hand to see how much it has left, or, with [Block Tip](https://github.com/fatlard1993/block-tip) installed, just look at it: the gold bar over its health is its gilt. With none, it mends nobody and stops going to the hurt until some comes back.
-
-**Its own body is repaired with gold ingots**, ten health each, the way an iron golem's is with iron. It has 40 health to an iron golem's 100: gold is the soft metal, and this is the golem you protect rather than the one that protects you. Golems mend each other, so two gold golems in reach of one another keep each other on their feet, at the cost of their gilt.
-
-**Moving it.** Put a lead on it and walk it where you like. It settles wherever you take the lead off, and keeps to that spot from then on.
-
-**Killed, it drops** three to five gold ingots.
-
-## Piglins
-
-A player within sixteen blocks of a gold golem counts, to a piglin, as a player wearing a piece of gold armour, and the piglin leaves them alone. That is all it changes:
-
-- **Piglin brutes** ignore gold armour, and ignore the golem too.
-- **Angering piglins still angers them.** Mining gold near them, opening a chest in their bastion, or hitting one turns them on you whether a golem is nearby or not.
-- **Bartering** is untouched: throw them gold as you always would.
-
-## Its own animal, on the iron golem's bones
-
-**It is a golem of its own, between the two the game already has.** From the iron golem it takes the nose, the heavy brow over red eyes, and the arms that hang past its hips. From the copper golem it takes a wide head set forward, a body no taller than its legs are long, and something of its block on its head: where the copper golem wears a lightning rod, the gold golem wears a little bell, because a note block over gold plays the bell. It rings that bell note when it mends. No vines and no grain: it is polished smooth, the way gold is. It stands a little under two blocks tall, about two thirds of an iron golem.
-
-It walks and swings its arms the way an iron golem does, because the iron golem's animation is what moves it. It does not crack as it is hurt. Its voice is the iron golem's, pitched up.
-
-It is not an iron golem as far as a village is concerned: a village with a gold golem still makes iron golems of its own. Zombies and other monsters that pick fights with iron golems pick them with gold ones too.
-
-A **Gold Golem Spawn Egg** sits with the other spawn eggs.
-
-## In Village Builder villages
-
-With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a gold golem is one of the things a village's builders put up when the village needs protection. It costs the village thirty-six gold ingots, the same four blocks of gold a player pays, and the builders raise the T and set the pumpkin on it, so the golem stands up where they built it and keeps to that patch.
-
-Village Builder counts a gold golem with the iron golems when it asks whether a village is protected, so a village that has built one will not want another until it grows, and one that loses its golem can build a new one.
+- [Mending and gilt](docs/mending.md): who it mends and how far it walks to them, what gilt costs and what refills it, repairing it, moving it, and what it drops.
+- [Piglins](docs/piglins.md): what a gold golem changes for piglins, and what it does not.
+- [Its own animal, on the iron golem's bones](docs/body.md): what it takes from the iron golem and the copper golem, how it moves and sounds, and how a village sees it.
+- [In Village Builder villages](docs/villages.md): what a village pays to build one, and how [Village Builder](https://github.com/fatlard1993/village-builder) counts it.
 
 ## For server owners
 
