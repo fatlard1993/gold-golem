@@ -1,6 +1,6 @@
 # Gold Golem
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/gold-golem"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/gold-golem"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 A golem built of gold, the way an iron one is built of iron. It does not fight for you: it keeps you alive. Every few seconds it mends whoever is hurt around it, paid for out of gilt that slowly comes back by itself and quickly with gold you feed it, and piglins near one leave you alone as if you were wearing gold yourself.
 
