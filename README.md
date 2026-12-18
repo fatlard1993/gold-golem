@@ -4,6 +4,8 @@
 
 A golem built of gold, the way an iron one is built of iron. It does not fight for you: it keeps you alive. Every few seconds it mends whoever is hurt around it, paid for out of gilt that slowly comes back by itself and quickly with gold you feed it, and piglins near one leave you alone as if you were wearing gold yourself.
 
+![A gold golem standing beside an iron golem, two thirds its height and gold from head to foot](screenshots/gold-golem-front.jpg)
+
 ## Why
 
 The game has a golem that fights, a golem that throws snowballs and a golem that sorts chests. Nothing in it looks after anyone. This adds the one that does, out of the metal the game already ties to healing: golden apples, golden carrots, and the gold piglins will trade their tempers for.

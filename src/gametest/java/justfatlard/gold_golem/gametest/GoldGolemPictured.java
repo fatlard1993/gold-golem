@@ -18,7 +18,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A gold golem beside an iron one, from the front and from the side, into
+ * A gold golem beside an iron one, from the front, into
  * {@code build/run/clientGameTest/screenshots/}: the way to see a change to the body. And the
  * client is holding it to the body this mod ships, not the iron golem's.
  */
@@ -62,10 +62,6 @@ public final class GoldGolemPictured implements FabricClientGameTest {
 			Pictures.look(server, centre.add(1.3, 1.6, -6.5), centre.add(1.3, 1.1, 0));
 			Pictures.settle(context, connection);
 			System.out.println("[gold-golem test] picture " + Pictures.shoot(context, connection, "gold-golem-front").toAbsolutePath());
-
-			Pictures.look(server, centre.add(-4.6, 2.2, -3.4), centre.add(0, 1.0, 0));
-			Pictures.settle(context, connection);
-			System.out.println("[gold-golem test] picture " + Pictures.shoot(context, connection, "gold-golem-quarter").toAbsolutePath());
 		}
 	}
 
