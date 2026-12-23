@@ -144,9 +144,10 @@ public final class GoldGolemBehaviour implements FabricClientGameTest {
 					"a gold ingot was taken as gilt");
 
 				// Piglins take a player beside one for a player in gold, and one far from it for one who is not.
-				check(PiglinAi.isWearingSafeArmor(player), "a player beside a gold golem is a target to piglins");
 				Vec3 back = player.position();
-				player.teleportTo(back.x + GoldGolem.PEACE_RADIUS + 16, back.y, back.z);
+				player.teleportTo(golem.getX() + 1.5, golem.getY(), golem.getZ());
+				check(PiglinAi.isWearingSafeArmor(player), "a player beside a gold golem is a target to piglins");
+				player.teleportTo(golem.getX() + GoldGolem.PEACE_RADIUS + 16, back.y, back.z);
 				check(!PiglinAi.isWearingSafeArmor(player), "a player far from any gold golem is safe from piglins");
 				player.teleportTo(back.x, back.y, back.z);
 
