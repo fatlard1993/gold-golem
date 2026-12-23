@@ -86,6 +86,8 @@ public class GoldGolem extends IronGolem {
 
 	public GoldGolem(final EntityType<? extends GoldGolem> type, final Level level) {
 		super(type, level);
+		// The game sizes a mob again only when its scale changes, and a gold golem's never does
+		this.refreshDimensions();
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {

@@ -35,12 +35,14 @@ import net.minecraft.world.phys.Vec3;
  * What the readme promises, on a stone floor in the sky: a T of gold blocks under a pumpkin
  * builds a gold golem and an iron T still builds an iron one; the golem mends a hurt villager for
  * one gilt, eats nuggets and carrots, is repaired by ingots, and gets gilt back by itself; a player beside one counts to a
- * piglin as wearing gold; and it is drawn as an iron golem by a Pandorical client and sent to a
+ * piglin as wearing gold; it walks through a doorway one block wide and two high; and it is drawn as an iron golem by a Pandorical client and sent to a
  * vanilla one as an iron golem.
  */
 public final class GoldGolemBehaviour implements FabricClientGameTest {
 
 	private static final int FLOOR = 24;
+	private static final int WALL = 17;
+	private static final int DOORWAY = 12;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -186,6 +188,32 @@ public final class GoldGolemBehaviour implements FabricClientGameTest {
 				return "no gold golem on the client";
 			});
 			check(drawn.equals("IronGolemRenderer for gold-golem-justfatlard:gold_golem"), "the client drew " + drawn);
+
+			// Small enough for a village's doorways: sent to the far side of a wall, it walks through the one in it.
+			session.onServer(server -> {
+				ServerLevel level = (ServerLevel) session.player().level();
+				level.getEntity(golemId[0]).discard();
+				for (int x = 0; x < FLOOR; x++) for (int y = 1; y <= 4; y++) {
+					boolean doorway = x == DOORWAY && y <= 2;
+					if (!doorway) level.setBlockAndUpdate(floor[0].offset(x, y, WALL), Blocks.STONE.defaultBlockState());
+				}
+				GoldGolem golem = GoldGolems.GOLD_GOLEM.spawn(level, floor[0].offset(DOORWAY, 1, WALL - 3), EntitySpawnReason.COMMAND);
+				golemId[0] = golem.getUUID();
+				golem.removeAllGoals(goal -> true);
+			});
+			session.waitTicks(20);
+			session.onServer(server -> {
+				GoldGolem golem = (GoldGolem) ((ServerLevel) session.player().level()).getEntity(golemId[0]);
+				BlockPos beyond = floor[0].offset(DOORWAY, 1, WALL + 3);
+				golem.getNavigation().moveTo(beyond.getX() + 0.5, beyond.getY(), beyond.getZ() + 0.5, 1.0);
+			});
+			session.waitTicks(120);
+			session.onServer(server -> {
+				GoldGolem golem = (GoldGolem) ((ServerLevel) session.player().level()).getEntity(golemId[0]);
+				double past = golem.getZ() - (floor[0].getZ() + WALL + 1);
+				check(past > 0.5, "a gold golem " + golem.getBbHeight() + " tall did not walk through a doorway one block wide and two high: it is "
+					+ past + " blocks past it");
+			});
 		});
 	}
 
