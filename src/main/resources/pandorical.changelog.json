@@ -4,6 +4,9 @@
 	],
 	"group": "Creatures",
 	"versions": {
+		"1.1.15": [
+			"A gold golem can walk through an ordinary doorway, one block wide and two high, taking up only the room its body does."
+		],
 		"1.1.9": [
 			"The gold golem spawn egg sits between the copper and iron golems in the Spawn Eggs tab, not at the end of it."
 		],
