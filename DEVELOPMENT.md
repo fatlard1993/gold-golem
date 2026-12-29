@@ -10,7 +10,7 @@ Compiles against Pandorical's working tree as a subproject.
 
 ## Installing
 
-Server-side. Drop the jar in the server's `mods/` alongside Pandorical 15.21 or later, which is the version that lets a mod add an entity on a vanilla one's base. Players need Pandorical client-side to see the golem in gold; without it they are shown an iron golem.
+Server-side. Drop the jar in the server's `mods/` alongside Pandorical 15.21 or later, which is the version that lets a mod add an entity on a vanilla one's base. Players need Pandorical on their own game to join, and it is what draws the golem in gold.
 
 ## How it fits together
 
